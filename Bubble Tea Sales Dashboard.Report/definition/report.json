@@ -1,0 +1,199 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "Fluent2-CY26SU10",
+      "reportVersionAtImport": {
+        "visual": "2.14.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Bubble_tea23062401529122767.json",
+      "reportVersionAtImport": {
+        "visual": "2.14.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "275123a47b2d0ca04308",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DIM_Date"
+              }
+            },
+            "Property": "Year"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "DIM_Date",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 0,
+                  "Left": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "d"
+                        }
+                      },
+                      "Property": "Year"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "2026L"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "visible": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "Fluent2-CY26SU10",
+          "path": "BaseThemes/Fluent2-CY26SU10.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "1st_Background_Design_Template23616505679048894.png",
+          "path": "1st_Background_Design_Template23616505679048894.png",
+          "type": "Image"
+        },
+        {
+          "name": "2nd_Background_Design_Template41055168918876694.png",
+          "path": "2nd_Background_Design_Template41055168918876694.png",
+          "type": "Image"
+        },
+        {
+          "name": "bar_chart_24dp_666666_FILL0_wg032275773775921834.svg",
+          "path": "bar_chart_24dp_666666_FILL0_wg032275773775921834.svg",
+          "type": "Image"
+        },
+        {
+          "name": "bar_chart_24dp_FFFFFF_FILL0_wg49825898850008754.svg",
+          "path": "bar_chart_24dp_FFFFFF_FILL0_wg49825898850008754.svg",
+          "type": "Image"
+        },
+        {
+          "name": "bubble_tea_logo_purple5919187715227328.svg",
+          "path": "bubble_tea_logo_purple5919187715227328.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Bubble_tea23062401529122767.json",
+          "path": "Bubble_tea23062401529122767.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "home_24dp_999999_FILL0_wght4002975958662705337.svg",
+          "path": "home_24dp_999999_FILL0_wght4002975958662705337.svg",
+          "type": "Image"
+        },
+        {
+          "name": "home_24dp_FFFFFF_FILL0_wght4006650465353494791.svg",
+          "path": "home_24dp_FFFFFF_FILL0_wght4006650465353494791.svg",
+          "type": "Image"
+        },
+        {
+          "name": "linkedin-logo-linkedin-logo-tr8896062537880041.webp",
+          "path": "linkedin-logo-linkedin-logo-tr8896062537880041.webp",
+          "type": "Image"
+        }
+      ]
+    },
+    {
+      "name": "bubbleCupF1D98FFF67A1461B82A6880E6E1D75BF",
+      "type": "CustomVisual",
+      "items": [
+        {
+          "name": "bubbleCupF1D98FFF67A1461B82A6880E6E1D75BF.pbiviz.json",
+          "path": "bubbleCupF1D98FFF67A1461B82A6880E6E1D75BF.pbiviz.json",
+          "type": "CustomVisualMetadata"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultFilterActionIsDataFilter": true,
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true,
+    "queryLimitOption": "None",
+    "customMemoryLimit": "1048576",
+    "customTimeoutLimit": "225"
+  },
+  "linguisticSchemaSyncVersion": 2
+}

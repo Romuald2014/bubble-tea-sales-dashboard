@@ -1,0 +1,29 @@
+{
+  "version": "0.2.0.0",
+  "author": {
+    "name": "Roman Mamatov",
+    "email": "romualdissimo@gmail.com"
+  },
+  "resources": [
+    {
+      "resourceId": "rId0",
+      "sourceType": 5,
+      "file": "resources/bubbleCupF1D98FFF67A1461B82A6880E6E1D75BF.pbiviz.json"
+    }
+  ],
+  "visual": {
+    "guid": "bubbleCupF1D98FFF67A1461B82A6880E6E1D75BF",
+    "name": "bubbleCup",
+    "displayName": "Bubble Cup",
+    "version": "0.2.0.0",
+    "description": "Top and bottom products as pearls in a bubble tea cup; the middle is the milk.",
+    "supportUrl": "https://www.linkedin.com/in/roman-mamatov-b5937134/",
+    "gitHubUrl": "",
+    "visualClassName": "Visual"
+  },
+  "metadata": {
+    "pbivizjson": {
+      "resourceId": "rId0"
+    }
+  }
+}

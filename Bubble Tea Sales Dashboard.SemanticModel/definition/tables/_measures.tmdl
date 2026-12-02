@@ -1,0 +1,204 @@
+table _measures
+	lineageTag: 5bfd53b8-4187-4994-960d-41e923baf7b9
+
+	measure 'Units Sold' = sum(FACT_Transaction[Transaction Qty])
+		formatString: #,0
+		lineageTag: 4e8552d4-8baf-405f-9f74-d51dc84dc61a
+
+	measure Sales = SUM(FACT_Transaction[Sales Amount])
+		formatString: "£"#,0.00;-"£"#,0.00;"£"#,0.00
+		lineageTag: a1bc47a7-1425-4ac0-b4f6-455a691874f7
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	measure Transactions = COUNTROWS(FACT_Transaction)
+		formatString: #,0
+		lineageTag: 77c31c1c-c876-4cd0-84eb-b31027765f6e
+
+	measure 'Avg Transaction Value' = AVERAGE(FACT_Transaction[Sales Amount])
+		formatString: "£"#,0.00;-"£"#,0.00;"£"#,0.00
+		lineageTag: 69c5da20-4126-410a-af2a-753e3ccb37b4
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	measure 'Sales LY' = IF ( HASONEVALUE ( DIM_Date[Year] ), CALCULATE ( [Sales], SAMEPERIODLASTYEAR ( DIM_Date[Date] ) ) )
+		formatString: "£"#,0.00;-"£"#,0.00;"£"#,0.00
+		lineageTag: b743f757-41dc-483c-ad11-3a192e3646ff
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	measure 'Transactions LY' = IF ( HASONEVALUE ( DIM_Date[Year] ), CALCULATE ( [Transactions], SAMEPERIODLASTYEAR ( DIM_Date[Date] ) ) )
+		formatString: 0
+		lineageTag: 72951cd5-fdbe-4216-b381-4fb56741bb0a
+
+	measure 'Unit Sold LY' = IF ( HASONEVALUE ( DIM_Date[Year] ), CALCULATE ( [Units Sold], SAMEPERIODLASTYEAR ( DIM_Date[Date] ) ) )
+		formatString: 0
+		lineageTag: 6ec84ab1-8676-4e9a-b975-dbea3117c952
+
+	measure 'Avg Transaction Value LY' = IF ( HASONEVALUE ( DIM_Date[Year] ), CALCULATE ( [Avg Transaction Value], SAMEPERIODLASTYEAR ( DIM_Date[Date] ) ) )
+		formatString: "£"#,0.00;-"£"#,0.00;"£"#,0.00
+		lineageTag: 48bc8d4f-c1b5-44af-90ae-c06c3ed6b4f4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sales vs LY' = DIVIDE(([Sales]-[Sales LY]), [Sales LY])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 612f0931-151a-47a4-afad-6b0a01683b34
+
+	measure 'Transactions vs LY' = DIVIDE(([Transactions]-[Transactions LY]), [Transactions LY])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 7c8bfe2e-890e-4eb0-bceb-c0f235dd2019
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Unit Sold vs LY' = DIVIDE(([Units Sold]-[Unit Sold LY]), [Unit Sold LY])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4d09c40e-d0d9-4933-83d0-b46822373d67
+
+	measure 'Avg Transaction Value vs LY' = DIVIDE(([Avg Transaction Value]-[Avg transaction Value LY]), [Avg transaction Value LY])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4b8432c7-cc81-43df-a228-1bd31694f459
+
+	measure 'Sales vs LY Icon' =
+			VAR d = [Sales vs LY]
+			RETURN IF ( NOT ISBLANK ( d ), IF ( d >= 0, UNICHAR ( 9650 ), UNICHAR ( 9660 ) ) & " " & FORMAT ( ABS ( d ), "0.0%" ) )
+		lineageTag: 09e54079-b85e-45f9-bc35-6ba903de2653
+
+	measure 'Sales vs LY Icon Color' =
+			VAR d = [Sales vs LY]
+			RETURN IF ( NOT ISBLANK ( d ), IF ( d >= 0, "#2F7D61", "#C45162" ) )
+		lineageTag: f0eba79d-1080-4742-8130-1aeb87a1bc22
+
+	measure 'Transactions vs LY Icon Color' =
+			VAR d = [Transactions vs LY]
+			RETURN IF ( NOT ISBLANK ( d ), IF ( d >= 0, "#2F7D61", "#C45162" ) )
+		lineageTag: 1d64135d-d1ba-481f-86f8-02f982b56cf9
+
+	measure 'Unit Sold vs LY Icon Color' =
+			VAR d = [Unit Sold vs LY]
+			RETURN IF ( NOT ISBLANK ( d ), IF ( d >= 0, "#2F7D61", "#C45162" ) )
+		lineageTag: 39268b88-1fbf-45c5-848d-b4318fcc779f
+
+	measure 'Avg Transaction Value vs LY Icon Color' =
+			VAR d = [Avg Transaction Value vs LY]
+			RETURN IF ( NOT ISBLANK ( d ), IF ( d >= 0, "#2F7D61", "#C45162" ) )
+		lineageTag: eacb2524-5301-438f-bcb7-49e510c684d0
+
+	measure 'Transactions vs LY Icon' =
+			VAR d = [Transactions vs LY]
+			RETURN IF ( NOT ISBLANK ( d ), IF ( d >= 0, UNICHAR ( 9650 ), UNICHAR ( 9660 ) ) & " " & FORMAT ( ABS ( d ), "0.0%" ) )
+		lineageTag: 0da6a5f6-5b43-4c10-8055-315d0eff3f73
+
+	measure 'Unit Sold vs LY Icon' =
+			VAR d = [Unit Sold vs LY]
+			RETURN IF ( NOT ISBLANK ( d ), IF ( d >= 0, UNICHAR ( 9650 ), UNICHAR ( 9660 ) ) & " " & FORMAT ( ABS ( d ), "0.0%" ) )
+		lineageTag: 1317104d-306c-4065-af90-0b70f7c9f8ce
+
+	measure 'Avg Transaction Value vs LY Icon' =
+			VAR d = [Avg Transaction Value vs LY]
+			RETURN IF ( NOT ISBLANK ( d ), IF ( d >= 0, UNICHAR ( 9650 ), UNICHAR ( 9660 ) ) & " " & FORMAT ( ABS ( d ), "0.0%" ) )
+		lineageTag: 44565d74-dd93-49f5-87da-8a661a3581b8
+
+	measure 'Sales Color' =
+			VAR Cur = ROUND ( [Sales], 2 )
+			VAR MaxValue = ROUND ( MAXX ( ALLSELECTED ( DIM_Date[Month Year], DIM_Date[Month Year S] ), [Sales] ), 2 )
+			VAR MinValue = ROUND ( MINX ( ALLSELECTED ( DIM_Date[Month Year], DIM_Date[Month Year S] ), [Sales] ), 2 )
+			RETURN
+			    SWITCH ( Cur, MaxValue, "#2F7D61", MinValue, "#C45162", "#A49BAA" )
+		lineageTag: f71249b1-45f0-45ea-905a-30f65f511ddb
+
+	measure 'Transactions Color' =
+			VAR Cur = [Transactions]
+			VAR MaxValue = MAXX ( ALLSELECTED ( DIM_Date[Month Year], DIM_Date[Month Year S] ), [Transactions] )
+			VAR MinValue = MINX ( ALLSELECTED ( DIM_Date[Month Year], DIM_Date[Month Year S] ), [Transactions] )
+			RETURN
+			    SWITCH ( Cur, MaxValue, "#2F7D61", MinValue, "#C45162", "#A49BAA" )
+		lineageTag: d044e8a1-454a-4ecc-94df-9e48cfad586a
+
+	measure 'Unit Sold Color' =
+			VAR Cur = [Units Sold]
+			VAR MaxValue = MAXX ( ALLSELECTED ( DIM_Date[Month Year], DIM_Date[Month Year S] ), [Units Sold] )
+			VAR MinValue = MINX ( ALLSELECTED ( DIM_Date[Month Year], DIM_Date[Month Year S] ), [Units Sold] )
+			RETURN
+			    SWITCH ( Cur, MaxValue, "#2F7D61", MinValue, "#C45162", "#A49BAA" )
+		lineageTag: 32541d52-abe8-4655-be45-d798bdadd976
+
+	measure 'Avg Transaction Value Color' =
+			VAR Cur = ROUND ( [Avg Transaction Value], 4 )
+			VAR MaxValue = ROUND ( MAXX ( ALLSELECTED ( DIM_Date[Month Year], DIM_Date[Month Year S] ), [Avg Transaction Value] ), 4 )
+			VAR MinValue = ROUND ( MINX ( ALLSELECTED ( DIM_Date[Month Year], DIM_Date[Month Year S] ), [Avg Transaction Value] ), 4 )
+			RETURN
+			    SWITCH ( Cur, MaxValue, "#2F7D61", MinValue, "#C45162", "#A49BAA" )
+		lineageTag: d9a96fe1-5fdf-40d5-a9d9-1c2598d96b26
+
+	/// Highlights categories at or above the average category sales (#8B75AF) vs below (#CCCCCC)
+	measure 'Sales vs Avg Color' =
+			VAR AvgSales = AVERAGEX ( ALLSELECTED ( DIM_Product[Product Category] ), [Sales] )
+			RETURN
+			    IF ( [Sales] >= AvgSales, "#8B75AF", "#D1C8DF" )
+		lineageTag: 5d16701b-b81f-4927-b5f4-38f85aac5e5b
+
+	measure 'Sales vs Base Color' =
+			
+			VAR AvgSales = 7000
+			RETURN
+			    IF ( [Sales] >= AvgSales, "#8B75AF", "#D1C8DF" )
+		lineageTag: 17a65354-a69f-4fdf-85b5-dc6234abeddd
+
+	measure 'Sales LM' = CALCULATE([Sales], DATEADD(DIM_Date[Date], -1, MONTH))
+		formatString: "£"#,0.00;-"£"#,0.00;"£"#,0.00
+		lineageTag: 25e6572b-800b-44a0-990c-d157e6020332
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	measure 'Sales vs LM' = DIVIDE([Sales]-[Sales LM], [Sales LM])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: fef38480-3a20-49fd-8936-af273a19c2dc
+
+	measure 'Sales vs LM Icon' =
+			
+			VAR d = [Sales vs LM]
+			RETURN IF ( NOT ISBLANK ( d ), IF ( d >= 0, UNICHAR ( 9650 ), UNICHAR ( 9660 ) ) & " " & FORMAT ( ABS ( d ), "0.0%" ) )
+		lineageTag: 267c5133-cde3-4174-b60e-dd63c19ad1c2
+
+	measure 'Sales vs LM Icon Color' =
+			VAR d = [Sales vs LM]
+			RETURN IF ( NOT ISBLANK ( d ), IF ( d >= 0, "#2F7D61", "#C45162" ) )
+		lineageTag: 8f2fb46e-2446-45c2-9f0c-e53a84d26935
+
+	/// Largest single product-month sales across all dates and products (store filter still applies). Feeds Bubble Cup so pearl sizes stay comparable between months.
+	measure 'Bubble Size Max' =
+			CALCULATE (
+			    MAXX (
+			        SUMMARIZE ( FACT_Transaction, DIM_Product[product_id], DIM_Date[Month Year S] ),
+			        [Sales]
+			    ),
+			    REMOVEFILTERS ( DIM_Date ),
+			    REMOVEFILTERS ( DIM_Product )
+			)
+		formatString: "£"#,0.00;-"£"#,0.00;"£"#,0.00
+		displayFolder: Bubble Cup
+		lineageTag: 01700e9a-8808-4eef-9e7c-c5a257fdfe3a
+
+	measure 'Sales Chart Y Max' =
+			
+			MAXX(
+			    ALLSELECTED(DIM_Date[Month Year]),
+			    MAX([Sales LY], [Sales])
+			) * 1.15
+		lineageTag: a7c99441-5fe9-481f-8656-4831e4d91187
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition _measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

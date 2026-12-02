@@ -1,0 +1,191 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "0a17dda8531d4bb3c624",
+  "position": {
+    "x": 931.4039408866995,
+    "y": 429.35960591133011,
+    "z": 3000,
+    "height": 602.85714285714289,
+    "width": 945.00000000000011,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "bubbleCupF1D98FFF67A1461B82A6880E6E1D75BF",
+    "query": {
+      "queryState": {
+        "productId": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DIM_Product"
+                    }
+                  },
+                  "Property": "product_id"
+                }
+              },
+              "queryRef": "DIM_Product.product_id",
+              "nativeQueryRef": "product_id"
+            }
+          ]
+        },
+        "productName": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DIM_Product"
+                    }
+                  },
+                  "Property": "Product"
+                }
+              },
+              "queryRef": "DIM_Product.Product",
+              "nativeQueryRef": "Product"
+            }
+          ]
+        },
+        "category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DIM_Product"
+                    }
+                  },
+                  "Property": "Product Category"
+                }
+              },
+              "queryRef": "DIM_Product.Product Category",
+              "nativeQueryRef": "Product Category"
+            }
+          ]
+        },
+        "sales": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_measures"
+                    }
+                  },
+                  "Property": "Sales"
+                }
+              },
+              "queryRef": "_measures.Sales",
+              "nativeQueryRef": "Sales"
+            }
+          ]
+        },
+        "sizeMax": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_measures"
+                    }
+                  },
+                  "Property": "Bubble Size Max"
+                }
+              },
+              "queryRef": "_measures.Bubble Size Max",
+              "nativeQueryRef": "Bubble Size Max"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_measures"
+                  }
+                },
+                "Property": "Sales"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "ranking": [
+        {
+          "properties": {
+            "topCount": {
+              "expr": {
+                "Literal": {
+                  "Value": "5D"
+                }
+              }
+            },
+            "bottomCount": {
+              "expr": {
+                "Literal": {
+                  "Value": "5D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "pearls": [
+        {
+          "properties": {
+            "showRank": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top & Bottom Sellers'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Products ranked by sales'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

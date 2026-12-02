@@ -1,0 +1,56 @@
+table DIM_Product
+	lineageTag: b65b2ef7-6a15-4f60-8d21-386f52fb7bb8
+
+	column product_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e0a50790-8e3f-4e47-b503-0be50dfcdf43
+		summarizeBy: none
+		sourceColumn: product_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product
+		dataType: string
+		lineageTag: a53115e0-d7d1-40bf-b29f-d75a53163ff8
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Category'
+		dataType: string
+		lineageTag: 60cddab7-c0b6-43a4-bbf2-517fb2786c8f
+		summarizeBy: none
+		sourceColumn: Product Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Subcategory'
+		dataType: string
+		lineageTag: 2b133c4f-4f3c-41eb-883c-b47c861914ac
+		summarizeBy: none
+		sourceColumn: Product Subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_Product = m
+		mode: import
+		queryGroup: DIM
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\POWER BI\CoffeShop training\Sources\Buble Tea\Product.xlsx"), null, true),
+				    Sheet1_Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"product_id", Int64.Type}, {"product_detail", type text}, {"product_category", type text}, {"product_type", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"product_detail", "Product"}, {"product_category", "Product Category"}, {"product_type", "Product Subcategory"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

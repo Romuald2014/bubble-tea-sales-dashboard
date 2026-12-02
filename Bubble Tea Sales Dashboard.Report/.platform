@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Bubble Tea Sales Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "844b3695-d97c-4bd2-ad16-77d4b19627b6"
+  }
+}

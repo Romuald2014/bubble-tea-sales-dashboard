@@ -1,0 +1,12 @@
+relationship AutoDetected_b7482af6-6996-46e7-916d-f1e960158964
+	fromColumn: FACT_Transaction.product_id
+	toColumn: DIM_Product.product_id
+
+relationship f3f27daf-5c8b-a33e-90e9-140a54df024c
+	fromColumn: FACT_Transaction.store_id
+	toColumn: DIM_Store.location_id
+
+relationship cbafaae7-0eb3-c15b-9a66-fa242ee8cde4
+	fromColumn: FACT_Transaction.Date
+	toColumn: DIM_Date.Date
+

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "e78ed490d271e7e84f19",
+  "position": {
+    "x": 42.638888888888893,
+    "y": 9.2361111111110858,
+    "z": 12000,
+    "height": 31.875,
+    "width": 134.375
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Roman Mamatov",
+                    "textStyle": {},
+                    "url": "https://www.linkedin.com/in/roman-mamatov-b5937134/"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "ef4b94d685b6cf64898b"
+}

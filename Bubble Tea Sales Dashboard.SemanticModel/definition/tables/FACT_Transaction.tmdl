@@ -1,0 +1,128 @@
+table FACT_Transaction
+	lineageTag: 2454f8ba-52cd-41ab-83d4-6b54375a9adb
+
+	column 'Source.Name'
+		dataType: string
+		isHidden
+		lineageTag: eaa41415-790b-4923-9e41-b4eacc9be756
+		summarizeBy: none
+		sourceColumn: Source.Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6615ac93-c9a0-48af-9dbd-0f24d7b7e44e
+		summarizeBy: sum
+		sourceColumn: transaction_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 326012ce-ac8a-4488-ab05-4cf5850f0c8b
+		summarizeBy: none
+		sourceColumn: Date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Transaction Time'
+		dataType: dateTime
+		formatString: hh:nn
+		lineageTag: 8e39c68c-a0d3-47e0-87b1-727dedcf46de
+		summarizeBy: none
+		sourceColumn: Transaction Time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column store_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 305d049e-bc96-4310-9db4-daa98c4761e5
+		summarizeBy: none
+		sourceColumn: store_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b0a2c4e4-d001-4e0b-8660-c7018dd32c95
+		summarizeBy: none
+		sourceColumn: product_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unit Price'
+		dataType: double
+		lineageTag: b7dee5ba-5d35-42f1-8980-8be70f4da636
+		summarizeBy: sum
+		sourceColumn: Unit Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Transaction Qty'
+		dataType: int64
+		formatString: 0
+		lineageTag: 77333292-4341-4f3d-8e7c-3764bde70b6d
+		summarizeBy: sum
+		sourceColumn: Transaction Qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Amount' = [Transaction Qty] * FACT_Transaction[Unit Price]
+		formatString: "£"#,0.00;-"£"#,0.00;"£"#,0.00
+		lineageTag: 347864d7-d19c-4c5b-b826-882171663a39
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	partition FACT_Transaction = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files("C:\POWER BI\CoffeShop training\Sources\Buble Tea\Transaction"),
+				    #"Filtered Hidden Files1" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),
+				    #"Invoke Custom Function1" = Table.AddColumn(#"Filtered Hidden Files1", "Transform File", each #"Transform File"([Content])),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Invoke Custom Function1", {"Name", "Source.Name"}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns1", {"Source.Name", "Transform File"}),
+				    #"Expanded Table Column1" = Table.ExpandTableColumn(#"Removed Other Columns1", "Transform File", Table.ColumnNames(#"Transform File"(#"Sample File"))),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Expanded Table Column1",{{"transaction_date", type date}, {"transaction_time", type time}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"transaction_date", "Date"}, {"transaction_time", "Transaction Time"}, {"unit_price", "Unit Price"}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns",{{"Unit Price", type number}}),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Changed Type1",{{"transaction_qty", "Transaction Qty"}}),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Renamed Columns2",{{"Transaction Qty", Int64.Type}, {"product_id", Int64.Type}, {"store_id", Int64.Type}, {"transaction_id", Int64.Type}}),
+				    #"Calculated Start of Hour" = Table.TransformColumns(#"Changed Type2",{{"Transaction Time", Time.StartOfHour, type time}})
+				in
+				    #"Calculated Start of Hour"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
